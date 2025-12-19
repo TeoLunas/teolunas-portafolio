@@ -3,8 +3,11 @@ import { HomePage } from "./home/pages/HomePage";
 import { HomeLayout } from "./home/layouts/HomeLayout";
 import { BlogExample } from "./blog/pages/BlogExample";
 
-export const appRouter = createBrowserRouter([
+// Usar el BASE_URL de Vite que se configura en vite.config.ts
+// En desarrollo será '/' y en producción será '/teolunas-portafolio/' para gh-pages
+const basename = import.meta.env.BASE_URL;
 
+export const appRouter = createBrowserRouter([
   {
     path: '/',
     element: <HomeLayout />,
@@ -20,7 +23,9 @@ export const appRouter = createBrowserRouter([
     path: '/blog',
     element: <BlogExample />
   }
-])
+], {
+  basename: basename
+})
 
 /*
 {
